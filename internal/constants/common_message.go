@@ -4,8 +4,8 @@ import "golectro-order/internal/model"
 
 var (
 	WelcomeMessage = model.Message{
-		"en": "Welcome to Golectro User API",
-		"id": "Selamat datang di Golectro User API",
+		"en": "Welcome to Golectro Order API",
+		"id": "Selamat datang di Golectro Order API",
 	}
 	NotFound = model.Message{
 		"en": "API not found",
