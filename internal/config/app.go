@@ -1,8 +1,11 @@
 package config
 
 import (
+	"golectro-order/internal/delivery/http"
 	"golectro-order/internal/delivery/http/middleware"
 	"golectro-order/internal/delivery/http/route"
+	"golectro-order/internal/repository"
+	"golectro-order/internal/usecase"
 
 	"github.com/gin-gonic/gin"
 	"github.com/go-playground/validator/v10"
@@ -28,12 +31,19 @@ type BootstrapConfig struct {
 }
 
 func Bootstrap(config *BootstrapConfig) {
+	orderRepository := repository.NewOrderRepository(config.Log)
+
+	orderUseCase := usecase.NewOrderUsecase(config.DB, config.Log, config.Validate, orderRepository)
+
+	orderController := http.NewOrderController(orderUseCase, config.Log)
+
 	authMiddleware := middleware.NewAuth(config.Viper)
 
 	routeConfig := route.RouteConfig{
-		App:            config.App,
-		AuthMiddleware: authMiddleware,
-		Viper:          config.Viper,
+		App:             config.App,
+		AuthMiddleware:  authMiddleware,
+		Viper:           config.Viper,
+		OrderController: orderController,
 	}
 	routeConfig.Setup()
 }
