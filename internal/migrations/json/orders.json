@@ -1,0 +1,20 @@
+[
+  {
+    "id": "b2d3c8f1-4f1a-45d4-8e1f-531b88d8d0a1",
+    "user_id": "11112222-3333-4444-5555-666677778888",
+    "invoice_id": "55556666-7777-8888-9999-aaaabbbbcccc",
+    "status": "pending",
+    "total_amount": 500000,
+    "created_at": "2025-08-14T11:00:00Z",
+    "updated_at": "2025-08-14T11:00:00Z"
+  },
+  {
+    "id": "ec8d5d67-f9a1-4f11-845e-42d671b699c5",
+    "user_id": "99998888-7777-6666-5555-444433332222",
+    "invoice_id": "ddddeeee-ffff-1111-2222-333344445555",
+    "status": "paid",
+    "total_amount": 250000,
+    "created_at": "2025-08-14T11:15:00Z",
+    "updated_at": "2025-08-14T11:15:00Z"
+  }
+]

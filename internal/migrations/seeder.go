@@ -2,6 +2,7 @@ package migrations
 
 import (
 	"encoding/json"
+	"golectro-order/internal/entity"
 	"os"
 
 	"github.com/sirupsen/logrus"
@@ -10,6 +11,12 @@ import (
 
 func Seeder(db *gorm.DB, logger *logrus.Logger) error {
 	logger.Info("Seeding database...")
+
+	seedFromJSON("internal/migrations/json/carts.json", &[]entity.Cart{}, db, logger)
+	seedFromJSON("internal/migrations/json/cart_items.json", &[]entity.CartItem{}, db, logger)
+	seedFromJSON("internal/migrations/json/orders.json", &[]entity.Order{}, db, logger)
+	seedFromJSON("internal/migrations/json/order_items.json", &[]entity.OrderItem{}, db, logger)
+	seedFromJSON("internal/migrations/json/shipments.json", &[]entity.Shipment{}, db, logger)
 
 	return nil
 }

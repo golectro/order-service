@@ -1,0 +1,18 @@
+[
+  {
+    "id": "21b4c9ac-8a0c-4ec4-94cb-2fbd47f6ef8e",
+    "cart_id": "3f1b0a0c-77b3-4f56-8e28-9b4c8a2d6e21",
+    "product_id": "aaaabbbb-cccc-dddd-eeee-ffffffff0001",
+    "quantity": 2,
+    "created_at": "2025-08-14T10:05:00Z",
+    "updated_at": "2025-08-14T10:05:00Z"
+  },
+  {
+    "id": "e3c1ff9b-08a5-49b8-9b3a-1c142ca770e2",
+    "cart_id": "6b3e58a1-d2d4-4f9a-bf8d-bc91438f53e0",
+    "product_id": "aaaabbbb-cccc-dddd-eeee-ffffffff0002",
+    "quantity": 1,
+    "created_at": "2025-08-14T10:15:00Z",
+    "updated_at": "2025-08-14T10:15:00Z"
+  }
+]
