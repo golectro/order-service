@@ -15,6 +15,7 @@ type RouteConfig struct {
 	Viper             *viper.Viper
 	SwaggerController *http.SwaggerController
 	OrderController   *http.OrderController
+	CartController    *http.CartController
 }
 
 func (c *RouteConfig) Setup() {
@@ -23,4 +24,5 @@ func (c *RouteConfig) Setup() {
 	c.RegisterCommonRoutes(c.App)
 	c.RegisterSwaggerRoutes(api)
 	c.RegisterOrderRoutes(api)
+	c.RegisterCartRoutes(api)
 }
