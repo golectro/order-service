@@ -2,6 +2,20 @@ package model
 
 import "github.com/google/uuid"
 
+type OrderStatus string
+
+const (
+	OrderStatusPending    OrderStatus = "PENDING"
+	OrderStatusPaid       OrderStatus = "PAID"
+	OrderStatusFailed     OrderStatus = "FAILED"
+	OrderStatusCancelled  OrderStatus = "CANCELLED"
+	OrderStatusProcessing OrderStatus = "PROCESSING"
+	OrderStatusShipped    OrderStatus = "SHIPPED"
+	OrderStatusDelivered  OrderStatus = "DELIVERED"
+	OrderStatusReturned   OrderStatus = "RETURNED"
+	OrderStatusRefunded   OrderStatus = "REFUNDED"
+)
+
 type OrderResponse struct {
 	Orders []Order `json:"orders"`
 }
@@ -11,7 +25,7 @@ type Order struct {
 	UserID      uuid.UUID   `json:"user_id"`
 	TotalAmount float64     `json:"total_amount"`
 	InvoiceID   uuid.UUID   `json:"invoice_id"`
-	Status      string      `json:"status"`
+	Status      OrderStatus `json:"status"`
 	CreatedAt   string      `json:"created_at"`
 	UpdatedAt   string      `json:"updated_at"`
 	Items       []OrderItem `json:"items"`

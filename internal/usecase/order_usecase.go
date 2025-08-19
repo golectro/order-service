@@ -49,7 +49,7 @@ func (u *OrderUsecase) GetOrders(ctx context.Context, userID uuid.UUID) ([]model
 			UserID:      order.UserID,
 			TotalAmount: order.TotalAmount,
 			InvoiceID:   order.InvoiceID,
-			Status:      order.Status,
+			Status:      model.OrderStatus(order.Status),
 			CreatedAt:   order.CreatedAt.Format("2006-01-02 15:04:05"),
 			UpdatedAt:   order.UpdatedAt.Format("2006-01-02 15:04:05"),
 		}
