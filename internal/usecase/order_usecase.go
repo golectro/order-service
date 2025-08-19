@@ -44,6 +44,16 @@ func (u *OrderUsecase) GetOrders(ctx context.Context, userID uuid.UUID) ([]model
 
 	orderResponses := make([]model.Order, len(orders))
 	for i, order := range orders {
+		items := make([]model.OrderItem, len(order.OrderItems))
+		for j, item := range order.OrderItems {
+			items[j] = model.OrderItem{
+				ID:        item.ID,
+				ProductID: item.ProductID,
+				Quantity:  int(item.Quantity),
+				Price:     item.Price,
+			}
+		}
+
 		orderResponses[i] = model.Order{
 			ID:          order.ID,
 			UserID:      order.UserID,
@@ -52,7 +62,9 @@ func (u *OrderUsecase) GetOrders(ctx context.Context, userID uuid.UUID) ([]model
 			Status:      model.OrderStatus(order.Status),
 			CreatedAt:   order.CreatedAt.Format("2006-01-02 15:04:05"),
 			UpdatedAt:   order.UpdatedAt.Format("2006-01-02 15:04:05"),
+			Items:       items,
 		}
 	}
+
 	return orderResponses, nil
 }

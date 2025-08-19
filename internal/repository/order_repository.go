@@ -21,7 +21,7 @@ func NewOrderRepository(log *logrus.Logger) *OrderRepository {
 
 func (o *OrderRepository) GetByUserID(db *gorm.DB, userID uuid.UUID) ([]entity.Order, error) {
 	var orders []entity.Order
-	if err := db.Where("user_id = ?", userID).Find(&orders).Error; err != nil {
+	if err := db.Preload("OrderItems").Where("user_id = ?", userID).Find(&orders).Error; err != nil {
 		o.Log.Error("Failed to get orders by user ID: ", err)
 		return nil, err
 	}
