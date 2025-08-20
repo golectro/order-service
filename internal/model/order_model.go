@@ -1,6 +1,10 @@
 package model
 
-import "github.com/google/uuid"
+import (
+	"time"
+
+	"github.com/google/uuid"
+)
 
 type OrderStatus string
 
@@ -26,8 +30,8 @@ type Order struct {
 	TotalAmount float64     `json:"total_amount"`
 	InvoiceID   uuid.UUID   `json:"invoice_id"`
 	Status      OrderStatus `json:"status"`
-	CreatedAt   string      `json:"created_at"`
-	UpdatedAt   string      `json:"updated_at"`
+	CreatedAt   time.Time   `json:"created_at"`
+	UpdatedAt   time.Time   `json:"updated_at"`
 	Items       []OrderItem `json:"items"`
 }
 

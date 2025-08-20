@@ -21,8 +21,8 @@ func NewCartRepository(log *logrus.Logger) *CartRepository {
 
 func (c *CartRepository) GetByUserID(db *gorm.DB, userID uuid.UUID) (*entity.Cart, error) {
 	var cart entity.Cart
-	if err := db.Preload("CartItems").Where("user_id = ?", userID).First(&cart).Error; err != nil {
-		c.Log.Error("Failed to get cart by user ID: ", err)
+	if err := db.Preload("CartItems").Where("user_id = ?", userID).Where("status = ?", entity.CartStatusActive).First(&cart).Error; err != nil {
+		c.Log.WithError(err).Error("Failed to get cart by user ID")
 		return nil, err
 	}
 	if cart.ID == uuid.Nil {

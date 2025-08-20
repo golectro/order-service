@@ -37,3 +37,18 @@ func (c *CartController) GetCart(ctx *gin.Context) {
 	res := utils.SuccessResponse(ctx, http.StatusOK, constants.CartFound, result)
 	ctx.JSON(http.StatusOK, res)
 }
+
+func (c *CartController) CreateCart(ctx *gin.Context) {
+	auth := middleware.GetUser(ctx)
+
+	cart, err := c.CartUseCase.CreateCart(ctx, auth.ID)
+	if err != nil {
+		c.Log.Error("Failed to create cart: ", err)
+		res := utils.FailedResponse(ctx, http.StatusInternalServerError, constants.CartCreationFailed, err)
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, res)
+		return
+	}
+
+	res := utils.SuccessResponse(ctx, http.StatusCreated, constants.CartCreated, cart)
+	ctx.JSON(http.StatusCreated, res)
+}

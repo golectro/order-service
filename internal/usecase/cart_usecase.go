@@ -33,8 +33,8 @@ func NewCartUsecase(db *gorm.DB, log *logrus.Logger, validate *validator.Validat
 func (u *CartUsecase) GetCart(ctx context.Context, userID uuid.UUID) (*model.Cart, error) {
 	cart, err := u.CartRepository.GetByUserID(u.DB.WithContext(ctx), userID)
 	if err != nil {
-		u.Log.Error("Failed to get cart: ", err)
-		return nil, err
+		u.Log.WithError(err).Error("Failed to get cart by user ID: ", userID)
+		return nil, utils.WrapMessageAsError(constants.CartNotFound)
 	}
 
 	if cart == nil {
@@ -57,8 +57,32 @@ func (u *CartUsecase) GetCart(ctx context.Context, userID uuid.UUID) (*model.Car
 		ID:        cart.ID,
 		UserID:    cart.UserID,
 		CartItems: cartItems,
-		CreatedAt: cart.CreatedAt.Format("2006-01-02 15:04:05"),
-		UpdatedAt: cart.UpdatedAt.Format("2006-01-02 15:04:05"),
+		CreatedAt: cart.CreatedAt,
+		UpdatedAt: cart.UpdatedAt,
 	}
 	return cartResponse, nil
+}
+
+func (u *CartUsecase) CreateCart(ctx context.Context, userID uuid.UUID) (*model.Cart, error) {
+	cart := &model.Cart{
+		UserID: userID,
+	}
+
+	if err := u.Validate.Struct(cart); err != nil {
+		u.Log.WithError(err).Error("Validation failed for cart creation")
+		return nil, utils.WrapMessageAsError(constants.CartCreationFailed)
+	}
+
+	newCart := &model.Cart{
+		ID:     uuid.New(),
+		UserID: userID,
+		Status: model.CartStatusActive,
+	}
+
+	if err := u.DB.WithContext(ctx).Create(newCart).Error; err != nil {
+		u.Log.WithError(err).Error("Failed to create cart")
+		return nil, utils.WrapMessageAsError(constants.CartCreationFailed)
+	}
+
+	return newCart, nil
 }
