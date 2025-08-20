@@ -31,3 +31,12 @@ func (c *CartRepository) GetByUserID(db *gorm.DB, userID uuid.UUID) (*entity.Car
 	}
 	return &cart, nil
 }
+
+func (c *CartRepository) GetItemsByCartID(db *gorm.DB, cartID uuid.UUID) ([]entity.CartItem, error) {
+	var items []entity.CartItem
+	if err := db.Where("cart_id = ?", cartID).Find(&items).Error; err != nil {
+		c.Log.WithError(err).Error("Failed to get items by cart ID")
+		return nil, err
+	}
+	return items, nil
+}
