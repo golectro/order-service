@@ -31,3 +31,12 @@ func (o *OrderRepository) GetByUserID(db *gorm.DB, userID uuid.UUID) ([]entity.O
 	}
 	return orders, nil
 }
+
+func (o *OrderRepository) GetByID(db *gorm.DB, id uuid.UUID) (*entity.Order, error) {
+	var order entity.Order
+	if err := db.Preload("OrderItems").First(&order, "id = ?", id).Error; err != nil {
+		o.Log.Error("Failed to get order by ID: ", err)
+		return nil, err
+	}
+	return &order, nil
+}

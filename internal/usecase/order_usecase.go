@@ -68,3 +68,37 @@ func (u *OrderUsecase) GetOrders(ctx context.Context, userID uuid.UUID) ([]model
 
 	return orderResponses, nil
 }
+
+func (u *OrderUsecase) GetOrderByID(ctx context.Context, orderID uuid.UUID) (*model.Order, error) {
+	order, err := u.OrderRepository.GetByID(u.DB.WithContext(ctx), orderID)
+	if err != nil {
+		u.Log.Error("Failed to get order by ID: ", err)
+		return nil, utils.WrapMessageAsError(constants.FailedGetOrder)
+	}
+
+	if order == nil {
+		u.Log.Warn("Order not found for ID: ", orderID)
+		return nil, utils.WrapMessageAsError(constants.OrderNotFound)
+	}
+
+	items := make([]model.OrderItem, len(order.OrderItems))
+	for i, item := range order.OrderItems {
+		items[i] = model.OrderItem{
+			ID:        item.ID,
+			ProductID: item.ProductID,
+			Quantity:  int(item.Quantity),
+			Price:     item.Price,
+		}
+	}
+
+	return &model.Order{
+		ID:          order.ID,
+		UserID:      order.UserID,
+		TotalAmount: order.TotalAmount,
+		InvoiceID:   order.InvoiceID,
+		Status:      model.OrderStatus(order.Status),
+		CreatedAt:   order.CreatedAt,
+		UpdatedAt:   order.UpdatedAt,
+		Items:       items,
+	}, nil
+}
