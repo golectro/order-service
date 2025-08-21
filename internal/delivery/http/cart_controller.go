@@ -2,6 +2,7 @@ package http
 
 import (
 	"golectro-order/internal/constants"
+	"golectro-order/internal/delivery/grpc/client"
 	"golectro-order/internal/delivery/http/middleware"
 	"golectro-order/internal/model"
 	"golectro-order/internal/usecase"
@@ -13,14 +14,16 @@ import (
 )
 
 type CartController struct {
-	Log         *logrus.Logger
-	CartUseCase *usecase.CartUsecase
+	Log           *logrus.Logger
+	CartUseCase   *usecase.CartUsecase
+	ProductClient *client.ProductClient
 }
 
-func NewCartController(cartUseCase *usecase.CartUsecase, log *logrus.Logger) *CartController {
+func NewCartController(cartUseCase *usecase.CartUsecase, log *logrus.Logger, productClient *client.ProductClient) *CartController {
 	return &CartController{
-		Log:         log,
-		CartUseCase: cartUseCase,
+		Log:           log,
+		CartUseCase:   cartUseCase,
+		ProductClient: productClient,
 	}
 }
 
@@ -71,6 +74,21 @@ func (c *CartController) AddItemToCart(ctx *gin.Context) {
 		c.Log.Error("Invalid request body: ", err)
 		res := utils.FailedResponse(ctx, http.StatusBadRequest, constants.InvalidRequestBody, err)
 		ctx.AbortWithStatusJSON(http.StatusBadRequest, res)
+		return
+	}
+
+	result, err := c.ProductClient.GetProductByID(ctx, request.ProductID.String())
+	if err != nil {
+		c.Log.Error("Failed to get product by ID: ", err)
+		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.ProductNotFound, nil)
+		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
+		return
+	}
+
+	if result == nil {
+		c.Log.Warn("Product not found for ID: ", request.ProductID)
+		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.ProductNotFound, nil)
+		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
 		return
 	}
 

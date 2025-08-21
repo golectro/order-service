@@ -38,4 +38,8 @@ var (
 		"en": "Failed to add item to cart",
 		"id": "Gagal menambahkan item ke keranjang",
 	}
+	ProductNotFound = model.Message{
+		"en": "Product not found",
+		"id": "Produk tidak ditemukan",
+	}
 )
