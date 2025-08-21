@@ -1,6 +1,7 @@
 package config
 
 import (
+	"golectro-order/internal/delivery/grpc/client"
 	"golectro-order/internal/delivery/http"
 	"golectro-order/internal/delivery/http/middleware"
 	"golectro-order/internal/delivery/http/route"
@@ -32,6 +33,8 @@ type BootstrapConfig struct {
 }
 
 func Bootstrap(config *BootstrapConfig) {
+	productClient := client.NewProductClient(config.Log, config.Viper)
+
 	orderRepository := repository.NewOrderRepository(config.Log)
 	cartRepository := repository.NewCartRepository(config.Log)
 
@@ -39,7 +42,7 @@ func Bootstrap(config *BootstrapConfig) {
 	cartUseCase := usecase.NewCartUsecase(config.DB, config.Log, config.Validate, cartRepository)
 
 	orderController := http.NewOrderController(orderUseCase, config.Log)
-	cartController := http.NewCartController(cartUseCase, config.Log)
+	cartController := http.NewCartController(cartUseCase, config.Log, productClient)
 
 	authMiddleware := middleware.NewAuth(config.Viper)
 
