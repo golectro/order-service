@@ -63,6 +63,39 @@ func (u *CartUsecase) GetCart(ctx context.Context, userID uuid.UUID) (*model.Car
 	return cartResponse, nil
 }
 
+func (u *CartUsecase) GetCartByID(ctx context.Context, userID, cartID uuid.UUID) (*model.Cart, error) {
+	cart, err := u.CartRepository.GetByUserIDAndCartID(u.DB.WithContext(ctx), userID, cartID)
+	if err != nil {
+		u.Log.WithError(err).Error("Failed to get cart by user ID and cart ID: ", userID, cartID)
+		return nil, utils.WrapMessageAsError(constants.CartNotFound)
+	}
+
+	if cart == nil {
+		u.Log.Warn("No cart found for user ID: ", userID, " and cart ID: ", cartID)
+		return nil, utils.WrapMessageAsError(constants.CartNotFound)
+	}
+
+	var cartItems []model.CartItem
+	for _, item := range cart.CartItems {
+		cartItems = append(cartItems, model.CartItem{
+			ID:        item.ID,
+			CartID:    item.CartID,
+			ProductID: item.ProductID,
+			Quantity:  item.Quantity,
+			Price:     item.Price,
+		})
+	}
+
+	cartResponse := &model.Cart{
+		ID:        cart.ID,
+		UserID:    cart.UserID,
+		CartItems: cartItems,
+		CreatedAt: cart.CreatedAt,
+		UpdatedAt: cart.UpdatedAt,
+	}
+	return cartResponse, nil
+}
+
 func (u *CartUsecase) GetCartActiveByID(ctx context.Context, userID uuid.UUID, cartID string) (*model.Cart, error) {
 	cartUUID, err := uuid.Parse(cartID)
 	if err != nil {

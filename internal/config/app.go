@@ -34,6 +34,7 @@ type BootstrapConfig struct {
 
 func Bootstrap(config *BootstrapConfig) {
 	productClient := client.NewProductClient(config.Log, config.Viper)
+	addressClient := client.NewUserClient(config.Log, config.Viper)
 
 	orderRepository := repository.NewOrderRepository(config.Log)
 	cartRepository := repository.NewCartRepository(config.Log)
@@ -41,7 +42,7 @@ func Bootstrap(config *BootstrapConfig) {
 	orderUseCase := usecase.NewOrderUsecase(config.DB, config.Log, config.Validate, orderRepository)
 	cartUseCase := usecase.NewCartUsecase(config.DB, config.Log, config.Validate, cartRepository)
 
-	orderController := http.NewOrderController(orderUseCase, config.Log)
+	orderController := http.NewOrderController(orderUseCase, config.Log, cartUseCase, addressClient)
 	cartController := http.NewCartController(cartUseCase, config.Log, productClient)
 
 	authMiddleware := middleware.NewAuth(config.Viper)

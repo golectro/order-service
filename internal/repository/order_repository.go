@@ -32,6 +32,14 @@ func (o *OrderRepository) GetByUserID(db *gorm.DB, userID uuid.UUID) ([]entity.O
 	return orders, nil
 }
 
+func (o *OrderRepository) CreateOrder(db *gorm.DB, order *entity.Order) (*entity.Order, error) {
+	if err := db.Create(order).Error; err != nil {
+		o.Log.Error("Failed to create order: ", err)
+		return nil, err
+	}
+	return order, nil
+}
+
 func (o *OrderRepository) GetByID(db *gorm.DB, id uuid.UUID) (*entity.Order, error) {
 	var order entity.Order
 	if err := db.Preload("OrderItems").First(&order, "id = ?", id).Error; err != nil {
@@ -39,4 +47,26 @@ func (o *OrderRepository) GetByID(db *gorm.DB, id uuid.UUID) (*entity.Order, err
 		return nil, err
 	}
 	return &order, nil
+}
+
+func (o *OrderRepository) CreateOrderWithShipment(db *gorm.DB, order *entity.Order, shipment *entity.Shipment) (*entity.Order, error) {
+	if err := db.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Create(order).Error; err != nil {
+			return err
+		}
+
+		shipment.OrderID = order.ID
+		if err := tx.Create(shipment).Error; err != nil {
+			return err
+		}
+
+		order.Shipment = *shipment
+
+		return nil
+	}); err != nil {
+		o.Log.Error("Failed to create order with shipment: ", err)
+		return nil, err
+	}
+
+	return order, nil
 }
