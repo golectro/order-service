@@ -34,6 +34,8 @@ func main() {
 		return
 	}
 
+	go config.StartGRPC(viper, db, validate, log)
+
 	webPort := viper.GetInt("PORT")
 	if err := app.Run(fmt.Sprintf(":%d", webPort)); err != nil {
 		log.Fatalf("Failed to start server: %v", err)

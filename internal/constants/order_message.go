@@ -14,4 +14,8 @@ var (
 		"en": "Order not found",
 		"id": "Pesanan tidak ditemukan",
 	}
+	FailedGetOrder = model.Message{
+		"en": "Failed to get order",
+		"id": "Gagal mendapatkan pesanan",
+	}
 )
