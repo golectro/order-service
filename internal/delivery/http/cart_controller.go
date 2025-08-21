@@ -59,14 +59,28 @@ func (c *CartController) CreateCart(ctx *gin.Context) {
 
 func (c *CartController) AddItemToCart(ctx *gin.Context) {
 	auth := middleware.GetUser(ctx)
-	cartID := ctx.Param("cartID")
 	request := new(model.AddItemToCartRequest)
 
-	_, err := c.CartUseCase.GetCartActiveByID(ctx, auth.ID, cartID)
+	cart, err := c.CartUseCase.GetCart(ctx, auth.ID)
 	if err != nil {
 		c.Log.Error("Failed to get cart: ", err)
 		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.CartNotFound, err)
 		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
+		return
+	}
+
+	if cart == nil {
+		c.Log.Warn("No cart found for user ID: ", auth.ID)
+		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.CartNotFound, nil)
+		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
+		return
+	}
+
+	cartID, err := utils.ParseUUID(cart.ID.String())
+	if err != nil {
+		c.Log.Error("Failed to parse cart ID: ", err)
+		res := utils.FailedResponse(ctx, http.StatusBadRequest, constants.InvalidRequestBody, err)
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, res)
 		return
 	}
 
@@ -77,7 +91,7 @@ func (c *CartController) AddItemToCart(ctx *gin.Context) {
 		return
 	}
 
-	result, err := c.ProductClient.GetProductByID(ctx, request.ProductID.String())
+	product, err := c.ProductClient.GetProductByID(ctx, request.ProductID.String())
 	if err != nil {
 		c.Log.Error("Failed to get product by ID: ", err)
 		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.ProductNotFound, nil)
@@ -85,14 +99,14 @@ func (c *CartController) AddItemToCart(ctx *gin.Context) {
 		return
 	}
 
-	if result == nil {
+	if product == nil {
 		c.Log.Warn("Product not found for ID: ", request.ProductID)
 		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.ProductNotFound, nil)
 		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
 		return
 	}
 
-	items, err := c.CartUseCase.AddItemToCart(ctx, auth.ID, cartID, request.ProductID, request.Quantity)
+	items, err := c.CartUseCase.AddItemToCart(ctx, auth.ID, cartID.String(), request.ProductID, request.Quantity, product.Price)
 	if err != nil {
 		c.Log.Error("Failed to add item to cart: ", err)
 		res := utils.FailedResponse(ctx, http.StatusInternalServerError, constants.ItemAdditionFailed, err)

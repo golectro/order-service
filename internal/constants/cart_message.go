@@ -22,6 +22,10 @@ var (
 		"en": "Cart not found",
 		"id": "Keranjang tidak ditemukan",
 	}
+	CartEmpty = model.Message{
+		"en": "Cart is empty",
+		"id": "Keranjang kosong",
+	}
 	CartActiveNotFound = model.Message{
 		"en": "Active cart not found for user",
 		"id": "Keranjang aktif tidak ditemukan untuk pengguna",
@@ -41,5 +45,9 @@ var (
 	ProductNotFound = model.Message{
 		"en": "Product not found",
 		"id": "Produk tidak ditemukan",
+	}
+	CartClearFailed = model.Message{
+		"en": "Failed to clear cart after order creation",
+		"id": "Gagal membersihkan keranjang setelah pembuatan pesanan",
 	}
 )

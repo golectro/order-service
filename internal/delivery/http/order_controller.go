@@ -10,6 +10,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/google/uuid"
 	"github.com/sirupsen/logrus"
 )
 
@@ -55,9 +56,9 @@ func (c *OrderController) CreateOrder(ctx *gin.Context) {
 		return
 	}
 
-	cart, err := c.CartUseCase.GetCartByID(ctx, auth.ID, request.CartID)
+	cart, err := c.CartUseCase.GetCart(ctx, auth.ID)
 	if err != nil {
-		c.Log.Error("Failed to get cart by ID: ", err)
+		c.Log.Error("Failed to get cart: ", err)
 		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.CartNotFound, err)
 		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
 		return
@@ -66,6 +67,12 @@ func (c *OrderController) CreateOrder(ctx *gin.Context) {
 		c.Log.Warn("No cart found for user ID: ", auth.ID)
 		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.CartNotFound, nil)
 		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
+		return
+	}
+	if len(cart.CartItems) == 0 || cart.CartItems == nil || cart.CartItems[0].ID == (uuid.UUID{}) {
+		c.Log.Warn("Cart is empty for user ID: ", auth.ID)
+		res := utils.FailedResponse(ctx, http.StatusBadRequest, constants.CartEmpty, nil)
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, res)
 		return
 	}
 
@@ -117,6 +124,23 @@ func (c *OrderController) CreateOrder(ctx *gin.Context) {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, res)
 		return
 	}
+
+	err = c.CartUseCase.ClearCart(ctx, auth.ID)
+	if err != nil {
+		c.Log.Error("Failed to clear cart after order creation: ", err)
+		res := utils.FailedResponse(ctx, http.StatusInternalServerError, constants.CartClearFailed, err)
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, res)
+		return
+	}
+
+	_, err = c.CartUseCase.CreateCart(ctx, auth.ID)
+	if err != nil {
+		c.Log.Error("Failed to create cart: ", err)
+		res := utils.FailedResponse(ctx, http.StatusInternalServerError, constants.CartCreationFailed, err)
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, res)
+		return
+	}
+
 	res := utils.SuccessResponse(ctx, http.StatusCreated, constants.SuccessCreateOrder, order)
 	ctx.JSON(http.StatusCreated, res)
 }

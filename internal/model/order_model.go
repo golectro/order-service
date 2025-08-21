@@ -44,7 +44,6 @@ type OrderItem struct {
 }
 
 type OrderRequest struct {
-	CartID    uuid.UUID `json:"cart_id" validate:"required"`
 	AddressID uuid.UUID `json:"address_id" validate:"required"`
 }
 

@@ -53,3 +53,12 @@ func (c *CartRepository) GetItemsByCartID(db *gorm.DB, cartID uuid.UUID) ([]enti
 	}
 	return items, nil
 }
+
+func (c *CartRepository) ClearCart(db *gorm.DB, cartID uuid.UUID) error {
+	if err := db.Model(&entity.Cart{ID: cartID}).Update("status", entity.CartStatusCheckedOut).Error; err != nil {
+		c.Log.WithError(err).Error("Failed to clear cart")
+		return err
+	}
+	c.Log.Info("Cart cleared successfully for cart ID: ", cartID)
+	return nil
+}
