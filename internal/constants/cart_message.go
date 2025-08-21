@@ -46,6 +46,10 @@ var (
 		"en": "Product not found",
 		"id": "Produk tidak ditemukan",
 	}
+	InsufficientProductQuantity = model.Message{
+		"en": "Insufficient product quantity",
+		"id": "Kuantitas produk tidak mencukupi",
+	}
 	CartClearFailed = model.Message{
 		"en": "Failed to clear cart after order creation",
 		"id": "Gagal membersihkan keranjang setelah pembuatan pesanan",

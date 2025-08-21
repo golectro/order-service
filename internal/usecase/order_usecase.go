@@ -202,3 +202,37 @@ func (u *OrderUsecase) CreateOrder(ctx context.Context, userID uuid.UUID, cart *
 		},
 	}, nil
 }
+
+func (u *OrderUsecase) UpdateOrderStatus(ctx context.Context, orderID uuid.UUID, status model.OrderStatus, invoiceID string) error {
+	order, err := u.OrderRepository.GetByID(u.DB.WithContext(ctx), orderID)
+	if err != nil {
+		u.Log.Error("Failed to get order by ID: ", err)
+		return utils.WrapMessageAsError(constants.FailedGetOrder)
+	}
+
+	if order == nil {
+		u.Log.Warn("Order not found for ID: ", orderID)
+		return utils.WrapMessageAsError(constants.OrderNotFound)
+	}
+
+	order.Status = entity.OrderStatus(status)
+	if invoiceID != "" {
+		invoiceUUID, err := uuid.Parse(invoiceID)
+		if err != nil {
+			u.Log.Error("Invalid invoice ID: ", err)
+			return utils.WrapMessageAsError(constants.InvalidInvoiceID)
+		}
+		order.InvoiceID = &invoiceUUID
+	} else {
+		order.InvoiceID = nil
+	}
+	order.UpdatedAt = time.Now()
+
+	if err := u.OrderRepository.Update(u.DB.WithContext(ctx), order); err != nil {
+		u.Log.Error("Failed to update order status: ", err)
+		return utils.WrapMessageAsError(constants.FailedUpdateOrderStatus)
+	}
+
+	u.Log.Info("Order status updated successfully for ID: ", orderID)
+	return nil
+}

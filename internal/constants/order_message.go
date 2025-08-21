@@ -38,4 +38,12 @@ var (
 		"en": "Address not found",
 		"id": "Alamat tidak ditemukan",
 	}
+	FailedUpdateOrderStatus = model.Message{
+		"en": "Failed to update order status",
+		"id": "Gagal memperbarui status pesanan",
+	}
+	InvalidInvoiceID = model.Message{
+		"en": "Invalid invoice ID",
+		"id": "ID faktur tidak valid",
+	}
 )

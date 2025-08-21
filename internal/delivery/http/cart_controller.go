@@ -106,6 +106,13 @@ func (c *CartController) AddItemToCart(ctx *gin.Context) {
 		return
 	}
 
+	if product.Quantity < int32(request.Quantity) {
+		c.Log.Warn("Insufficient product quantity for ID: ", request.ProductID)
+		res := utils.FailedResponse(ctx, http.StatusBadRequest, constants.InsufficientProductQuantity, nil)
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, res)
+		return
+	}
+
 	items, err := c.CartUseCase.AddItemToCart(ctx, auth.ID, cartID.String(), request.ProductID, request.Quantity, product.Price)
 	if err != nil {
 		c.Log.Error("Failed to add item to cart: ", err)
