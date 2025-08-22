@@ -11,6 +11,6 @@ COPY . .
 
 RUN go build -o app ./cmd/web
 
-EXPOSE 8080
+EXPOSE 8083 50054
 
 CMD ["./app"]
