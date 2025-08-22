@@ -52,3 +52,19 @@ func (p *ProductClient) GetProductByID(ctx context.Context, productID string) (*
 	}
 	return resp, nil
 }
+
+func (p *ProductClient) DecreaseQuantityByIds(ctx context.Context, items []*pb.DecreaseQuantityItem) error {
+	req := &pb.DecreaseQuantityByIdsRequest{
+		Items: items,
+	}
+
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+
+	_, err := p.client.DecreaseQuantityByIds(ctx, req)
+	if err != nil {
+		p.log.WithError(err).Error("Failed to decrease product quantities by IDs")
+		return fmt.Errorf("failed to decrease product quantities by IDs: %w", err)
+	}
+	return nil
+}

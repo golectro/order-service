@@ -56,7 +56,7 @@ func Bootstrap(config *BootstrapConfig) {
 	}
 	routeConfig.Setup()
 
-	handler := kafkaConsumer.NewKafkaHandler(config.Log, orderUseCase)
+	handler := kafkaConsumer.NewKafkaHandler(config.Log, orderUseCase, productClient)
 	consumer := kafkaConsumer.NewConsumer(config.Viper, config.Log, orderUseCase, handler)
 	consumer.Start()
 }
