@@ -1,0 +1,57 @@
+package constants
+
+import "golectro-order/internal/model"
+
+var (
+	CartFound = model.Message{
+		"en": "Cart found successfully",
+		"id": "Keranjang ditemukan dengan sukses",
+	}
+	CartCreated = model.Message{
+		"en": "Cart created successfully",
+		"id": "Keranjang berhasil dibuat",
+	}
+	ItemAddedToCart = model.Message{
+		"en": "Item added to cart successfully",
+		"id": "Item berhasil ditambahkan ke keranjang",
+	}
+)
+
+var (
+	CartNotFound = model.Message{
+		"en": "Cart not found",
+		"id": "Keranjang tidak ditemukan",
+	}
+	CartEmpty = model.Message{
+		"en": "Cart is empty",
+		"id": "Keranjang kosong",
+	}
+	CartActiveNotFound = model.Message{
+		"en": "Active cart not found for user",
+		"id": "Keranjang aktif tidak ditemukan untuk pengguna",
+	}
+	CartCreationFailed = model.Message{
+		"en": "Failed to create cart",
+		"id": "Gagal membuat keranjang",
+	}
+	InvalidRequestBody = model.Message{
+		"en": "Invalid request body",
+		"id": "Badan permintaan tidak valid",
+	}
+	ItemAdditionFailed = model.Message{
+		"en": "Failed to add item to cart",
+		"id": "Gagal menambahkan item ke keranjang",
+	}
+	ProductNotFound = model.Message{
+		"en": "Product not found",
+		"id": "Produk tidak ditemukan",
+	}
+	InsufficientProductQuantity = model.Message{
+		"en": "Insufficient product quantity",
+		"id": "Kuantitas produk tidak mencukupi",
+	}
+	CartClearFailed = model.Message{
+		"en": "Failed to clear cart after order creation",
+		"id": "Gagal membersihkan keranjang setelah pembuatan pesanan",
+	}
+)
