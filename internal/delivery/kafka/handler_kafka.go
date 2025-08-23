@@ -22,15 +22,15 @@ type PaymentEvent struct {
 }
 
 type KafkaHandler struct {
-	log          *logrus.Logger
-	orderUseCase *usecase.OrderUsecase
+	log           *logrus.Logger
+	orderUseCase  *usecase.OrderUsecase
 	productClient *client.ProductClient
 }
 
 func NewKafkaHandler(log *logrus.Logger, orderUC *usecase.OrderUsecase, productClient *client.ProductClient) *KafkaHandler {
 	return &KafkaHandler{
-		log:          log,
-		orderUseCase: orderUC,
+		log:           log,
+		orderUseCase:  orderUC,
 		productClient: productClient,
 	}
 }

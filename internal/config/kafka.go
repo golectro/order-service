@@ -10,8 +10,21 @@ import (
 	"github.com/spf13/viper"
 )
 
-func ensureKafkaTopic(viper *viper.Viper, log *logrus.Logger) {
+func getKafkaBrokers(viper *viper.Viper) []string {
 	brokers := viper.GetStringSlice("KAFKA_BROKERS")
+
+	if len(brokers) == 0 || (len(brokers) == 1 && (brokers[0] == "" || brokers[0][0] == ':')) {
+		singleBroker := viper.GetString("KAFKA_BROKERS")
+		if singleBroker != "" {
+			brokers = []string{singleBroker}
+		}
+	}
+
+	return brokers
+}
+
+func ensureKafkaTopic(viper *viper.Viper, log *logrus.Logger) {
+	brokers := getKafkaBrokers(viper)
 	topic := viper.GetString("KAFKA_TOPIC")
 
 	if len(brokers) == 0 {
@@ -62,7 +75,7 @@ func ensureKafkaTopic(viper *viper.Viper, log *logrus.Logger) {
 func NewKafkaWriter(viper *viper.Viper, log *logrus.Logger) *kafka.Writer {
 	ensureKafkaTopic(viper, log)
 
-	brokers := viper.GetStringSlice("KAFKA_BROKERS")
+	brokers := getKafkaBrokers(viper)
 	topic := viper.GetString("KAFKA_TOPIC")
 
 	writer := &kafka.Writer{
@@ -80,7 +93,7 @@ func NewKafkaWriter(viper *viper.Viper, log *logrus.Logger) *kafka.Writer {
 func NewKafkaReader(viper *viper.Viper, log *logrus.Logger) *kafka.Reader {
 	ensureKafkaTopic(viper, log)
 
-	brokers := viper.GetStringSlice("KAFKA_BROKERS")
+	brokers := getKafkaBrokers(viper)
 	topic := viper.GetString("KAFKA_TOPIC")
 	groupID := viper.GetString("KAFKA_GROUP_ID")
 
