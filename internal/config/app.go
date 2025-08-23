@@ -41,9 +41,10 @@ func Bootstrap(config *BootstrapConfig) {
 
 	orderUseCase := usecase.NewOrderUsecase(config.DB, config.Log, config.Validate, orderRepository)
 	cartUseCase := usecase.NewCartUsecase(config.DB, config.Log, config.Validate, cartRepository)
+	cartItemUseCase := usecase.NewCartItemUsecase(config.DB, config.Log, config.Validate, repository.NewCartItemRepository(config.Log))
 
 	orderController := http.NewOrderController(orderUseCase, config.Log, cartUseCase, addressClient)
-	cartController := http.NewCartController(cartUseCase, config.Log, productClient)
+	cartController := http.NewCartController(cartUseCase, config.Log, productClient, cartItemUseCase)
 
 	authMiddleware := middleware.NewAuth(config.Viper)
 
