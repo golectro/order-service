@@ -212,3 +212,62 @@ func (c *CartController) UpdateCartItem(ctx *gin.Context) {
 	res := utils.SuccessResponse(ctx, http.StatusOK, constants.ItemUpdated, updatedItem)
 	ctx.JSON(http.StatusOK, res)
 }
+
+func (c *CartController) RemoveItemFromCart(ctx *gin.Context) {
+	auth := middleware.GetUser(ctx)
+
+	cart, err := c.CartUseCase.GetCart(ctx, auth.ID)
+	if err != nil {
+		c.Log.Error("Failed to get cart: ", err)
+		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.CartNotFound, err)
+		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
+		return
+	}
+
+	if cart == nil {
+		c.Log.Warn("No cart found for user ID: ", auth.ID)
+		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.CartNotFound, nil)
+		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
+		return
+	}
+
+	cartID, err := utils.ParseUUID(cart.ID.String())
+	if err != nil {
+		c.Log.Error("Failed to parse cart ID: ", err)
+		res := utils.FailedResponse(ctx, http.StatusBadRequest, constants.InvalidRequestBody, err)
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, res)
+		return
+	}
+
+	itemIDParam := ctx.Param("item_id")
+	itemID, err := utils.ParseUUID(itemIDParam)
+	if err != nil {
+		c.Log.Error("Failed to parse item ID: ", err)
+		res := utils.FailedResponse(ctx, http.StatusBadRequest, constants.InvalidRequestBody, err)
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, res)
+		return
+	}
+
+	item, err := c.CartItemUseCase.GetCartItemByID(ctx, itemID)
+	if err != nil {
+		c.Log.Error("Failed to get cart item by ID: ", err)
+		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.ItemNotFound, err)
+		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
+		return
+	}
+	if item == nil || item.CartID.String() != cartID.String() {
+		c.Log.Warn("Cart item not found for ID: ", itemID)
+		res := utils.FailedResponse(ctx, http.StatusNotFound, constants.ItemNotFound, nil)
+		ctx.AbortWithStatusJSON(http.StatusNotFound, res)
+		return
+	}
+
+	if err := c.CartItemUseCase.RemoveItemFromCart(ctx, itemID); err != nil {
+		c.Log.Error("Failed to remove item from cart: ", err)
+		res := utils.FailedResponse(ctx, http.StatusInternalServerError, constants.ItemRemovalFailed, err)
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, res)
+		return
+	}
+	res := utils.SuccessResponse(ctx, http.StatusOK, constants.ItemRemovedFromCart, true)
+	ctx.JSON(http.StatusOK, res)
+}

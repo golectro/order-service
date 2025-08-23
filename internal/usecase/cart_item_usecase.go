@@ -86,3 +86,22 @@ func (u *CartItemUsecase) UpdateCartItem(ctx context.Context, itemID uuid.UUID, 
 
 	return updatedCartItem, nil
 }
+
+func (u *CartItemUsecase) RemoveItemFromCart(ctx context.Context, itemID uuid.UUID) error {
+	cartItem, err := u.CartItemRepository.GetItemByID(u.DB.WithContext(ctx), itemID)
+	if err != nil {
+		u.Log.WithError(err).Error("Failed to get cart item by ID: ", itemID)
+		return utils.WrapMessageAsError(constants.ItemRetrievalFailed)
+	}
+
+	if cartItem == nil {
+		u.Log.Warn("No cart item found for item ID: ", itemID)
+		return utils.WrapMessageAsError(constants.ItemNotFound)
+	}
+
+	if err := u.CartItemRepository.DeleteCartItem(u.DB.WithContext(ctx), itemID); err != nil {
+		u.Log.WithError(err).Error("Failed to delete cart item: ", itemID)
+		return utils.WrapMessageAsError(constants.ItemRemovalFailed)
+	}
+	return nil
+}

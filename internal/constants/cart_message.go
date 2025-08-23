@@ -19,6 +19,10 @@ var (
 		"en": "Cart item updated successfully",
 		"id": "Item keranjang berhasil diperbarui",
 	}
+	ItemRemovedFromCart = model.Message{
+		"en": "Item removed from cart successfully",
+		"id": "Item berhasil dihapus dari keranjang",
+	}
 )
 
 var (
@@ -69,5 +73,9 @@ var (
 	ItemNotFound = model.Message{
 		"en": "Cart item not found",
 		"id": "Item keranjang tidak ditemukan",
+	}
+	ItemRemovalFailed = model.Message{
+		"en": "Failed to remove item from cart",
+		"id": "Gagal menghapus item dari keranjang",
 	}
 )

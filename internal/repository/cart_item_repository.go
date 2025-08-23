@@ -39,3 +39,11 @@ func (c *CartItemRepository) Update(db *gorm.DB, item *entity.CartItem) error {
 	}
 	return nil
 }
+
+func (c *CartItemRepository) DeleteCartItem(db *gorm.DB, itemID uuid.UUID) error {
+	if err := db.Delete(&entity.CartItem{}, "id = ?", itemID).Error; err != nil {
+		c.Log.WithError(err).Error("Failed to delete cart item: ", itemID)
+		return err
+	}
+	return nil
+}
