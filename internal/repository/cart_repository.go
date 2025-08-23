@@ -54,6 +54,19 @@ func (c *CartRepository) GetItemsByCartID(db *gorm.DB, cartID uuid.UUID) ([]enti
 	return items, nil
 }
 
+func (c *CartRepository) GetItemByID(db *gorm.DB, itemID uuid.UUID) (*entity.CartItem, error) {
+	var item entity.CartItem
+	if err := db.Where("id = ?", itemID).First(&item).Error; err != nil {
+		c.Log.WithError(err).Error("Failed to get cart item by ID")
+		return nil, err
+	}
+	if item.ID == uuid.Nil {
+		c.Log.Warn("No cart item found for item ID: ", itemID)
+		return nil, nil
+	}
+	return &item, nil
+}
+
 func (c *CartRepository) ClearCart(db *gorm.DB, cartID uuid.UUID) error {
 	if err := db.Model(&entity.Cart{ID: cartID}).Update("status", entity.CartStatusCheckedOut).Error; err != nil {
 		c.Log.WithError(err).Error("Failed to clear cart")

@@ -15,6 +15,14 @@ var (
 		"en": "Item added to cart successfully",
 		"id": "Item berhasil ditambahkan ke keranjang",
 	}
+	ItemUpdated = model.Message{
+		"en": "Cart item updated successfully",
+		"id": "Item keranjang berhasil diperbarui",
+	}
+	ItemRemovedFromCart = model.Message{
+		"en": "Item removed from cart successfully",
+		"id": "Item berhasil dihapus dari keranjang",
+	}
 )
 
 var (
@@ -53,5 +61,21 @@ var (
 	CartClearFailed = model.Message{
 		"en": "Failed to clear cart after order creation",
 		"id": "Gagal membersihkan keranjang setelah pembuatan pesanan",
+	}
+	ItemUpdateFailed = model.Message{
+		"en": "Failed to update cart item",
+		"id": "Gagal memperbarui item keranjang",
+	}
+	ItemRetrievalFailed = model.Message{
+		"en": "Failed to retrieve cart items",
+		"id": "Gagal mengambil item keranjang",
+	}
+	ItemNotFound = model.Message{
+		"en": "Cart item not found",
+		"id": "Item keranjang tidak ditemukan",
+	}
+	ItemRemovalFailed = model.Message{
+		"en": "Failed to remove item from cart",
+		"id": "Gagal menghapus item dari keranjang",
 	}
 )

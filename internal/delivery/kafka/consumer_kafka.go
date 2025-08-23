@@ -18,7 +18,7 @@ type Consumer struct {
 
 func NewConsumer(v *viper.Viper, log *logrus.Logger, orderUC *usecase.OrderUsecase, handler *KafkaHandler) *Consumer {
 	r := kafka.NewReader(kafka.ReaderConfig{
-		Brokers: []string{v.GetString("KAFKA_BROKER")},
+		Brokers: []string{v.GetString("KAFKA_BROKERS")},
 		Topic:   v.GetString("KAFKA_TOPIC"),
 		GroupID: v.GetString("KAFKA_GROUP_ID"),
 	})
