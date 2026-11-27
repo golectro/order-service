@@ -47,6 +47,17 @@ Flags can be combined: `--create-db`, `--drop-db`, `--drop-table`, `--migrate`, 
 With Docker: `docker compose up -d --build`.
 The `docker-compose.yml` here also starts Zookeeper, Kafka, and Kafka UI.
 
+## Testing
+Integration tests for the payment event handler run against MySQL and an in-process fake of the Product gRPC service.
+They check that stock is reduced exactly once per order: on the first PAID or SETTLED event, never on EXPIRED, and not
+again when Kafka redelivers an event or several consumers handle it at once.
+
+```bash
+docker run -d --name order-test-mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=order_test -p 53307:3306 mysql:8.4
+ORDER_TEST_DATABASE_DSN="root:root@tcp(localhost:53307)/order_test?charset=utf8mb4&parseTime=True&loc=Local" go test -race ./...
+```
+Without `ORDER_TEST_DATABASE_DSN` these tests are skipped; CI runs them with a MySQL service.
+
 ## CI
 GitHub Actions runs `gofmt`, `go build`, `go vet`, and `go test -race` on every push and pull request
 (`.github/workflows/ci.yml`). The VPS deployment workflow (`deploy.yml`) is manual only.

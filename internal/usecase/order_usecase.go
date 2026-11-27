@@ -203,36 +203,50 @@ func (u *OrderUsecase) CreateOrder(ctx context.Context, userID uuid.UUID, cart *
 	}, nil
 }
 
-func (u *OrderUsecase) UpdateOrderStatus(ctx context.Context, orderID uuid.UUID, status model.OrderStatus, invoiceID string) error {
+// UpdateOrderStatus applies a payment event to an order. It reports becamePaid = true only for the event that moves
+// the order into a paid status for the first time, so the caller reduces stock exactly once: repeated deliveries,
+// a SETTLED after PAID, or a late EXPIRED leave a paid order untouched.
+func (u *OrderUsecase) UpdateOrderStatus(ctx context.Context, orderID uuid.UUID, status model.OrderStatus, invoiceID string) (becamePaid bool, err error) {
 	order, err := u.OrderRepository.GetByID(u.DB.WithContext(ctx), orderID)
 	if err != nil {
 		u.Log.Error("Failed to get order by ID: ", err)
-		return utils.WrapMessageAsError(constants.FailedGetOrder)
+		return false, utils.WrapMessageAsError(constants.FailedGetOrder)
 	}
 
 	if order == nil {
 		u.Log.Warn("Order not found for ID: ", orderID)
-		return utils.WrapMessageAsError(constants.OrderNotFound)
+		return false, utils.WrapMessageAsError(constants.OrderNotFound)
 	}
 
-	order.Status = entity.OrderStatus(status)
+	var invoiceUUID *uuid.UUID
 	if invoiceID != "" {
-		invoiceUUID, err := uuid.Parse(invoiceID)
+		parsed, err := uuid.Parse(invoiceID)
 		if err != nil {
 			u.Log.Error("Invalid invoice ID: ", err)
-			return utils.WrapMessageAsError(constants.InvalidInvoiceID)
+			return false, utils.WrapMessageAsError(constants.InvalidInvoiceID)
 		}
-		order.InvoiceID = &invoiceUUID
-	} else {
-		order.InvoiceID = nil
+		invoiceUUID = &parsed
 	}
-	order.UpdatedAt = time.Now()
 
-	if err := u.OrderRepository.Update(u.DB.WithContext(ctx), order); err != nil {
-		u.Log.Error("Failed to update order status: ", err)
-		return utils.WrapMessageAsError(constants.FailedUpdateOrderStatus)
+	updated, err := u.OrderRepository.UpdateStatusUnlessPaid(u.DB.WithContext(ctx), orderID, entity.OrderStatus(status), invoiceUUID)
+	if err != nil {
+		return false, utils.WrapMessageAsError(constants.FailedUpdateOrderStatus)
+	}
+	if !updated {
+		u.Log.Infof("Order %s is already paid; ignoring status %s", orderID, status)
+		return false, nil
 	}
 
 	u.Log.Info("Order status updated successfully for ID: ", orderID)
-	return nil
+	return IsPaidStatus(status), nil
+}
+
+// IsPaidStatus reports whether a payment status means the order has been paid.
+func IsPaidStatus(status model.OrderStatus) bool {
+	for _, paid := range repository.PaidStatuses {
+		if string(paid) == string(status) {
+			return true
+		}
+	}
+	return false
 }

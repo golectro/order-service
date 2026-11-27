@@ -50,18 +50,17 @@ func (h *KafkaHandler) HandlePaymentEvent(ctx context.Context, message []byte) {
 		return
 	}
 	status := model.OrderStatus(event.Status)
-	err = h.orderUseCase.UpdateOrderStatus(ctx, orderID, status, event.InvoiceID)
+	becamePaid, err := h.orderUseCase.UpdateOrderStatus(ctx, orderID, status, event.InvoiceID)
 	if err != nil {
 		h.log.Errorf("failed to update order status: %v", err)
 		return
 	}
-	h.log.Infof("Order status updated successfully for order ID: %s", event.OrderID)
-	if event.Status == "PAID" {
-		h.log.Infof("Order %s payment completed successfully", event.OrderID)
-	} else {
-		h.log.Warnf("Order %s payment not completed, status: %s", event.OrderID, event.Status)
+	if !becamePaid {
+		// Not a payment (e.g. EXPIRED), or a repeat of one already handled: stock must not change.
+		h.log.Infof("Order %s status event %s handled; stock unchanged", event.OrderID, event.Status)
+		return
 	}
-	h.log.Infof("Payment event handled successfully for order ID: %s", event.OrderID)
+	h.log.Infof("Order %s paid; reducing stock", event.OrderID)
 
 	orderItems, err := h.orderUseCase.GetOrderByID(ctx, orderID)
 	if err != nil {
@@ -82,12 +81,10 @@ func (h *KafkaHandler) HandlePaymentEvent(ctx context.Context, message []byte) {
 		})
 	}
 
-	result := h.productClient.DecreaseQuantityByIds(ctx, decreaseItems)
-	h.log.Infof("Product quantities decreased successfully for order ID: %s", orderID)
-	if result != nil {
-		h.log.Infof("Product quantities updated successfully for order ID: %s", orderID)
-	} else {
-		h.log.Warnf("No products found to update for order ID: %s", orderID)
+	if err := h.productClient.DecreaseQuantityByIds(ctx, decreaseItems); err != nil {
+		h.log.Errorf("failed to decrease product quantities for order ID %s: %v", orderID, err)
+		return
 	}
+	h.log.Infof("Product quantities decreased for order ID: %s", orderID)
 	h.log.Infof("Payment event processing completed for order ID: %s", event.OrderID)
 }

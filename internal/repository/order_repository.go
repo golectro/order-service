@@ -2,6 +2,7 @@ package repository
 
 import (
 	"golectro-order/internal/entity"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/sirupsen/logrus"
@@ -38,6 +39,22 @@ func (o *OrderRepository) CreateOrder(db *gorm.DB, order *entity.Order) (*entity
 		return nil, err
 	}
 	return order, nil
+}
+
+// PaidStatuses are the Xendit invoice statuses that mean the order has been paid.
+var PaidStatuses = []entity.OrderStatus{entity.OrderStatusPaid, "SETTLED"}
+
+// UpdateStatusUnlessPaid sets the status and invoice of an order that is not paid yet, in one conditional UPDATE,
+// and reports whether it changed the row. A paid order is never changed by a later or repeated payment event.
+func (o *OrderRepository) UpdateStatusUnlessPaid(db *gorm.DB, id uuid.UUID, status entity.OrderStatus, invoiceID *uuid.UUID) (bool, error) {
+	result := db.Model(&entity.Order{}).
+		Where("id = ? AND status NOT IN ?", id, PaidStatuses).
+		Updates(map[string]any{"status": status, "invoice_id": invoiceID, "updated_at": time.Now()})
+	if result.Error != nil {
+		o.Log.Error("Failed to update order status: ", result.Error)
+		return false, result.Error
+	}
+	return result.RowsAffected == 1, nil
 }
 
 func (o *OrderRepository) GetByID(db *gorm.DB, id uuid.UUID) (*entity.Order, error) {
