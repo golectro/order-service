@@ -1,7 +1,7 @@
 package migrations
 
 import (
-	"golectro-order/internal/entity"
+	"github.com/golectro/order-service/internal/entity"
 
 	"gorm.io/gorm"
 )

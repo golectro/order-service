@@ -1,9 +1,9 @@
 package config
 
 import (
-	"golectro-order/internal/delivery/grpc"
-	"golectro-order/internal/repository"
-	"golectro-order/internal/usecase"
+	"github.com/golectro/order-service/internal/delivery/grpc"
+	"github.com/golectro/order-service/internal/repository"
+	"github.com/golectro/order-service/internal/usecase"
 
 	"github.com/go-playground/validator/v10"
 	"github.com/sirupsen/logrus"

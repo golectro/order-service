@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package product;
 
-option go_package = "golectro-product/internal/delivery/grpc/proto/product;product";
+option go_package = "github.com/golectro/order-service/internal/delivery/grpc/proto/product;product";
 
 service ProductService {
   rpc GetProductById          (GetProductByIdRequest)          returns (GetProductByIdResponse);

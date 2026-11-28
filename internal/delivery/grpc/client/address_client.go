@@ -3,7 +3,7 @@ package client
 import (
 	"context"
 	"fmt"
-	pb "golectro-order/internal/delivery/grpc/proto/address"
+	pb "github.com/golectro/order-service/internal/delivery/grpc/proto/address"
 	"time"
 
 	"github.com/sirupsen/logrus"

@@ -1,8 +1,8 @@
 package config
 
 import (
-	"golectro-order/internal/delivery/http/middleware"
-	"golectro-order/internal/usecase"
+	"github.com/golectro/order-service/internal/delivery/http/middleware"
+	"github.com/golectro/order-service/internal/usecase"
 
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	pb "golectro-order/internal/delivery/grpc/proto/product"
+	pb "github.com/golectro/order-service/internal/delivery/grpc/proto/product"
 
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/viper"

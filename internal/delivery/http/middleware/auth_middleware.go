@@ -2,9 +2,9 @@ package middleware
 
 import (
 	"encoding/json"
-	"golectro-order/internal/constants"
-	"golectro-order/internal/model"
-	"golectro-order/internal/utils"
+	"github.com/golectro/order-service/internal/constants"
+	"github.com/golectro/order-service/internal/model"
+	"github.com/golectro/order-service/internal/utils"
 	"net/http"
 	"time"
 

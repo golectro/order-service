@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"golectro-order/internal/model"
-	"golectro-order/internal/utils"
+	"github.com/golectro/order-service/internal/model"
+	"github.com/golectro/order-service/internal/utils"
 
 	"github.com/MicahParks/keyfunc/v2"
 	"github.com/golang-jwt/jwt/v5"

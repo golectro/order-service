@@ -1,7 +1,7 @@
 package http
 
 import (
-	"golectro-order/internal/utils"
+	"github.com/golectro/order-service/internal/utils"
 	"net/http"
 
 	"github.com/gin-gonic/gin"

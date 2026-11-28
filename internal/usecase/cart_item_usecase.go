@@ -2,10 +2,10 @@ package usecase
 
 import (
 	"context"
-	"golectro-order/internal/constants"
-	"golectro-order/internal/model"
-	"golectro-order/internal/repository"
-	"golectro-order/internal/utils"
+	"github.com/golectro/order-service/internal/constants"
+	"github.com/golectro/order-service/internal/model"
+	"github.com/golectro/order-service/internal/repository"
+	"github.com/golectro/order-service/internal/utils"
 
 	"github.com/go-playground/validator/v10"
 	"github.com/google/uuid"

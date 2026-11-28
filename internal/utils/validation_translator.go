@@ -1,8 +1,8 @@
 package utils
 
 import (
-	"golectro-order/internal/constants"
-	"golectro-order/internal/model"
+	"github.com/golectro/order-service/internal/constants"
+	"github.com/golectro/order-service/internal/model"
 
 	"github.com/go-playground/locales/en"
 	"github.com/go-playground/locales/id"

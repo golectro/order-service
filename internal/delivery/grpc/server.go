@@ -2,10 +2,10 @@ package grpc
 
 import (
 	"fmt"
-	"golectro-order/internal/delivery/grpc/handler"
-	"golectro-order/internal/delivery/grpc/interceptor"
-	proto "golectro-order/internal/delivery/grpc/proto/order"
-	"golectro-order/internal/usecase"
+	"github.com/golectro/order-service/internal/delivery/grpc/handler"
+	"github.com/golectro/order-service/internal/delivery/grpc/interceptor"
+	proto "github.com/golectro/order-service/internal/delivery/grpc/proto/order"
+	"github.com/golectro/order-service/internal/usecase"
 	"log"
 	"net"
 

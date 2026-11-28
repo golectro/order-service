@@ -2,7 +2,7 @@ package command
 
 import (
 	"fmt"
-	"golectro-order/internal/migrations"
+	"github.com/golectro/order-service/internal/migrations"
 	"os"
 	"strings"
 

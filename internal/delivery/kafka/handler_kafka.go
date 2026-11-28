@@ -4,10 +4,10 @@ import (
 	"context"
 	"encoding/json"
 
-	"golectro-order/internal/delivery/grpc/client"
-	"golectro-order/internal/delivery/grpc/proto/product"
-	"golectro-order/internal/model"
-	"golectro-order/internal/usecase"
+	"github.com/golectro/order-service/internal/delivery/grpc/client"
+	"github.com/golectro/order-service/internal/delivery/grpc/proto/product"
+	"github.com/golectro/order-service/internal/model"
+	"github.com/golectro/order-service/internal/usecase"
 
 	"github.com/google/uuid"
 	"github.com/sirupsen/logrus"

@@ -2,7 +2,7 @@ package kafka
 
 import (
 	"context"
-	"golectro-order/internal/usecase"
+	"github.com/golectro/order-service/internal/usecase"
 
 	"github.com/segmentio/kafka-go"
 	"github.com/sirupsen/logrus"

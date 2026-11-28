@@ -1,7 +1,7 @@
 package repository
 
 import (
-	"golectro-order/internal/entity"
+	"github.com/golectro/order-service/internal/entity"
 
 	"github.com/google/uuid"
 	"github.com/sirupsen/logrus"

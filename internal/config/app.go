@@ -1,13 +1,13 @@
 package config
 
 import (
-	"golectro-order/internal/delivery/grpc/client"
-	"golectro-order/internal/delivery/http"
-	"golectro-order/internal/delivery/http/middleware"
-	"golectro-order/internal/delivery/http/route"
-	kafkaConsumer "golectro-order/internal/delivery/kafka"
-	"golectro-order/internal/repository"
-	"golectro-order/internal/usecase"
+	"github.com/golectro/order-service/internal/delivery/grpc/client"
+	"github.com/golectro/order-service/internal/delivery/http"
+	"github.com/golectro/order-service/internal/delivery/http/middleware"
+	"github.com/golectro/order-service/internal/delivery/http/route"
+	kafkaConsumer "github.com/golectro/order-service/internal/delivery/kafka"
+	"github.com/golectro/order-service/internal/repository"
+	"github.com/golectro/order-service/internal/usecase"
 
 	"github.com/gin-gonic/gin"
 	"github.com/go-playground/validator/v10"

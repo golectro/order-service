@@ -2,8 +2,8 @@ package usecase
 
 import (
 	"context"
-	"golectro-order/internal/model"
-	"golectro-order/internal/utils"
+	"github.com/golectro/order-service/internal/model"
+	"github.com/golectro/order-service/internal/utils"
 	"time"
 
 	"github.com/go-playground/validator/v10"

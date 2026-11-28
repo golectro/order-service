@@ -2,7 +2,7 @@ package migrations
 
 import (
 	"encoding/json"
-	"golectro-order/internal/entity"
+	"github.com/golectro/order-service/internal/entity"
 	"os"
 
 	"github.com/sirupsen/logrus"

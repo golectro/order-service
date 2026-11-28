@@ -1,7 +1,7 @@
 package route
 
 import (
-	"golectro-order/internal/delivery/http"
+	"github.com/golectro/order-service/internal/delivery/http"
 
 	"github.com/gin-gonic/gin"
 	"github.com/minio/minio-go/v7"

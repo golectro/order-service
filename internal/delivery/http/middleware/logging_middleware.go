@@ -2,7 +2,7 @@ package middleware
 
 import (
 	"context"
-	"golectro-order/internal/usecase"
+	"github.com/golectro/order-service/internal/usecase"
 	"time"
 
 	"github.com/gin-gonic/gin"

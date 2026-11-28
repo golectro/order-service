@@ -2,8 +2,8 @@ package main
 
 import (
 	"fmt"
-	"golectro-order/internal/command"
-	"golectro-order/internal/config"
+	"github.com/golectro/order-service/internal/command"
+	"github.com/golectro/order-service/internal/config"
 )
 
 func main() {

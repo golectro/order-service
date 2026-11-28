@@ -2,10 +2,10 @@ package handler
 
 import (
 	"context"
-	"golectro-order/internal/constants"
-	proto "golectro-order/internal/delivery/grpc/proto/order"
-	"golectro-order/internal/usecase"
-	"golectro-order/internal/utils"
+	"github.com/golectro/order-service/internal/constants"
+	proto "github.com/golectro/order-service/internal/delivery/grpc/proto/order"
+	"github.com/golectro/order-service/internal/usecase"
+	"github.com/golectro/order-service/internal/utils"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"

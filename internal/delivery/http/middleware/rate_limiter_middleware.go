@@ -2,8 +2,8 @@ package middleware
 
 import (
 	"fmt"
-	"golectro-order/internal/constants"
-	"golectro-order/internal/utils"
+	"github.com/golectro/order-service/internal/constants"
+	"github.com/golectro/order-service/internal/utils"
 	"net/http"
 
 	"github.com/gin-gonic/gin"

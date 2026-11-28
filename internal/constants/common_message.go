@@ -1,6 +1,6 @@
 package constants
 
-import "golectro-order/internal/model"
+import "github.com/golectro/order-service/internal/model"
 
 var (
 	WelcomeMessage = model.Message{

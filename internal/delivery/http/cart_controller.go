@@ -1,12 +1,12 @@
 package http
 
 import (
-	"golectro-order/internal/constants"
-	"golectro-order/internal/delivery/grpc/client"
-	"golectro-order/internal/delivery/http/middleware"
-	"golectro-order/internal/model"
-	"golectro-order/internal/usecase"
-	"golectro-order/internal/utils"
+	"github.com/golectro/order-service/internal/constants"
+	"github.com/golectro/order-service/internal/delivery/grpc/client"
+	"github.com/golectro/order-service/internal/delivery/http/middleware"
+	"github.com/golectro/order-service/internal/model"
+	"github.com/golectro/order-service/internal/usecase"
+	"github.com/golectro/order-service/internal/utils"
 	"net/http"
 
 	"github.com/gin-gonic/gin"

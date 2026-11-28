@@ -3,7 +3,7 @@ package utils
 import (
 	"errors"
 	"fmt"
-	"golectro-order/internal/model"
+	"github.com/golectro/order-service/internal/model"
 	"strings"
 )
 
